@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hey Rinu ❤️</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow-x: hidden;
+    background: radial-gradient(circle at center, #6b0035, #18000d 70%);
+    color: white;
+    font-family: Georgia, serif;
+}
+
+/* =========================
+   OPENING SCREEN
+========================= */
+
+#opening {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.title {
+    font-size: clamp(40px, 8vw, 75px);
+    animation: fadeDown 2s ease;
+}
+
+.subtitle {
+    font-size: clamp(22px, 4vw, 35px);
+    margin-top: 20px;
+    animation: fadeUp 2.5s ease;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+#surpriseButton {
+    margin-top: 45px;
+    padding: 18px 38px;
+    border: none;
+    border-radius: 50px;
+    background: white;
+    color: #a0004f;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px white,
+        0 0 35px #ff4f9a;
+
+    animation: pulse 1.8s infinite;
+    transition: 0.3s;
+}
+
+#surpriseButton:hover {
+    transform: scale(1.1);
+}
+
+/* =========================
+   KISS CONTAINER
+========================= */
+
+#kissContainer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+/* =========================
+   KISS
+========================= */
+
+.kiss {
+    position: absolute;
+    bottom: -80px;
+    font-size: 30px;
+    animation: kissFly linear forwards;
+    user-select: none;
+}
+
+@keyframes kissFly {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg)
+            scale(0.5);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(-120vh)
+            rotate(720deg)
+            scale(1.5);
+
+        opacity: 0;
+    }
+
+}
+
+/* =========================
+   MESSAGE AFTER KISSES
+========================= */
+
+#message {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    opacity: 0;
+    pointer-events: none;
+
+    z-index: 10000;
+
+    transition: opacity 2s ease;
+}
+
+#message.show {
+    opacity: 1;
+}
+
+#message h1 {
+    font-size: clamp(40px, 8vw, 75px);
+    text-shadow:
+        0 0 15px #ff69b4,
+        0 0 40px #ff1493;
+}
+
+#message p {
+    margin-top: 20px;
+    font-size: 24px;
+}
+
+/* =========================
+   HEART
+========================= */
+
+.heart {
+    position: absolute;
+    color: #ff4f9a;
+    font-size: 20px;
+    animation: heartFloat 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes heartFloat {
+
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeDown {
+
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes pulse {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px) {
+
+    .title {
+        padding: 0 20px;
+    }
+
+    .subtitle {
+        padding: 0 20px;
+    }
+
+    #surpriseButton {
+        font-size: 16px;
+        padding: 16px 30px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     OPENING
+========================= -->
+
+<div id="opening">
+
+    <h1 class="title">
+        Hey Rinu ❤️
+    </h1>
+
+    <p class="subtitle">
+        I Have A Surprise For You…
+    </p>
+
+    <button id="surpriseButton">
+        💋 OPEN YOUR SURPRISE 💋
+    </button>
+
+</div>
+
+
+<!-- =========================
+     FLOATING KISSES
+========================= -->
+
+<div id="kissContainer"></div>
+
+
+<!-- =========================
+     FINAL MESSAGE
+========================= -->
+
+<div id="message">
+
+    <h1>
+        1000 Kisses For You 💋
+    </h1>
+
+    <p>
+        Because one kiss is never enough for you, Rinu ❤️
+    </p>
+
+    <p style="margin-top:30px;">
+        — Shameer ❤️
+    </p>
+
+</div>
+
+
+<script>
+
+/* =========================
+   VARIABLES
+========================= */
+
+const button = document.getElementById("surpriseButton");
+
+const kissContainer =
+    document.getElementById("kissContainer");
+
+const message =
+    document.getElementById("message");
+
+const opening =
+    document.getElementById("opening");
+
+
+/* =========================
+   CREATE 1000 KISSES
+========================= */
+
+button.addEventListener("click", function() {
+
+    /* Disable button */
+
+    button.disabled = true;
+
+    button.innerHTML = "💋 SENDING KISSES... 💋";
+
+
+    /* Hide opening */
+
+    opening.style.transition = "opacity 1s";
+
+    opening.style.opacity = "0";
+
+
+    /* Create kisses */
+
+    for(let i = 0; i < 1000; i++) {
+
+        setTimeout(() => {
+
+            createKiss();
+
+        }, i * 8);
+
+    }
+
+
+    /* Show final message */
+
+    setTimeout(() => {
+
+        message.classList.add("show");
+
+        button.innerHTML = "💋 1000 KISSES SENT ❤️";
+
+    }, 8500);
+
+});
+
+
+/* =========================
+   CREATE ONE KISS
+========================= */
+
+function createKiss() {
+
+    const kiss =
+        document.createElement("div");
+
+    kiss.className = "kiss";
+
+    kiss.innerHTML = "💋";
+
+    /* Random horizontal position */
+
+    kiss.style.left =
+        Math.random() * 100 + "vw";
+
+
+    /* Random size */
+
+    const size =
+        Math.random() * 30 + 20;
+
+    kiss.style.fontSize =
+        size + "px";
+
+
+    /* Random animation duration */
+
+    const duration =
+        Math.random() * 3 + 3;
+
+    kiss.style.animationDuration =
+        duration + "s";
+
+
+    /* Random delay */
+
+    kiss.style.animationDelay =
+        Math.random() * 1 + "s";
+
+
+    kissContainer.appendChild(kiss);
+
+
+    /* Remove after animation */
+
+    setTimeout(() => {
+
+        kiss.remove();
+
+    }, (duration + 2) * 1000);
+
+}
+
+
+/* =========================
+   BACKGROUND HEARTS
+========================= */
+
+function createHeart() {
+
+    const heart =
+        document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        Math.random() * 4 + 4 + "s";
+
+    heart.style.fontSize =
+        Math.random() * 20 + 15 + "px";
+
+    document.body.appendChild(heart);
+
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, 8000);
+
+}
+
+
+setInterval(createHeart, 700);
+
+</script>
+
+
+</body>
+</html>
