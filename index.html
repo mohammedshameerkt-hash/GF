@@ -1,12 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Hey Rinu ❤️</title>
+<title>For Rinu ❤️</title>
 
 <style>
+
+/* =====================================================
+   BASIC
+===================================================== */
 
 * {
     margin: 0;
@@ -14,99 +20,263 @@
     box-sizing: border-box;
 }
 
-body {
-    overflow-x: hidden;
-    background: radial-gradient(circle at center, #6b0035, #18000d 70%);
-    color: white;
-    font-family: Georgia, serif;
+html {
+    scroll-behavior: smooth;
 }
 
-/* =========================
-   OPENING SCREEN
-========================= */
+body {
+    background: #050005;
+    color: white;
+    font-family: Georgia, "Times New Roman", serif;
+    overflow: hidden;
+}
 
-#opening {
-    height: 100vh;
+
+/* =====================================================
+   MAIN SCREENS
+===================================================== */
+
+.screen {
+    position: fixed;
+    inset: 0;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
     text-align: center;
-    position: relative;
-    overflow: hidden;
+
+    padding: 25px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 1.5s ease,
+        visibility 1.5s ease;
+
+    z-index: 10;
 }
 
-.title {
-    font-size: clamp(40px, 8vw, 75px);
-    animation: fadeDown 2s ease;
+.screen.active {
+    opacity: 1;
+    visibility: visible;
 }
 
-.subtitle {
-    font-size: clamp(22px, 4vw, 35px);
+
+/* =====================================================
+   OPENING
+===================================================== */
+
+#opening {
+    background:
+        radial-gradient(circle at center,
+        #720035 0%,
+        #280014 45%,
+        #050005 100%);
+}
+
+.opening-heart {
+    font-size: 90px;
+
+    animation:
+        heartbeat 1.5s infinite,
+        fadeIn 2s ease;
+}
+
+.opening-title {
+    font-size: clamp(42px, 8vw, 78px);
+
     margin-top: 20px;
-    animation: fadeUp 2.5s ease;
+
+    animation: fadeUp 2s ease;
 }
 
-/* =========================
-   BUTTON
-========================= */
+.opening-subtitle {
+    font-size: clamp(20px, 4vw, 32px);
 
-#surpriseButton {
+    margin-top: 20px;
+
+    color: #ffd6e9;
+
+    animation:
+        fadeUp 2.5s ease;
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.main-button {
+
     margin-top: 45px;
+
     padding: 18px 38px;
+
     border: none;
+
     border-radius: 50px;
+
     background: white;
-    color: #a0004f;
-    font-size: 19px;
+
+    color: #9b0049;
+
+    font-size: 18px;
+
     font-weight: bold;
+
     cursor: pointer;
 
     box-shadow:
         0 0 15px white,
-        0 0 35px #ff4f9a;
+        0 0 35px #ff4f9a,
+        0 0 60px rgba(255,0,100,.5);
 
-    animation: pulse 1.8s infinite;
-    transition: 0.3s;
+    animation: buttonPulse 2s infinite;
+
+    transition: .3s;
 }
 
-#surpriseButton:hover {
-    transform: scale(1.1);
+.main-button:hover {
+    transform: scale(1.08);
 }
 
-/* =========================
-   KISS CONTAINER
-========================= */
+
+/* =====================================================
+   CINEMATIC WAITING
+===================================================== */
+
+#cinematic {
+
+    background:
+        radial-gradient(circle,
+        #21000f,
+        #030003 75%);
+
+}
+
+.cinema-line {
+
+    width: 0;
+
+    height: 2px;
+
+    background: white;
+
+    margin-bottom: 35px;
+
+    animation: cinemaLine 2s forwards;
+}
+
+.wait-title {
+
+    font-size: clamp(35px, 7vw, 70px);
+
+    opacity: 0;
+
+    animation:
+        cinematicText 2s 1s forwards;
+}
+
+.wait-subtitle {
+
+    margin-top: 20px;
+
+    font-size: 21px;
+
+    color: #ffc5df;
+
+    opacity: 0;
+
+    animation:
+        cinematicText 2s 2s forwards;
+}
+
+
+/* =====================================================
+   KISS SCREEN
+===================================================== */
+
+#kissScreen {
+
+    background:
+        radial-gradient(circle at center,
+        #65002f,
+        #18000c 60%,
+        #030003);
+
+}
+
+.kiss-title {
+
+    font-size: clamp(35px, 7vw, 65px);
+
+    z-index: 5;
+
+    text-shadow:
+        0 0 15px #ff69b4,
+        0 0 35px #ff1493;
+
+    animation: fadeIn 2s ease;
+}
+
+.kiss-subtitle {
+
+    margin-top: 15px;
+
+    font-size: 20px;
+
+    color: #ffd2e6;
+
+    z-index: 5;
+}
+
+
+/* =====================================================
+   KISSES
+===================================================== */
 
 #kissContainer {
+
     position: fixed;
+
     inset: 0;
-    pointer-events: none;
+
     overflow: hidden;
-    z-index: 9999;
+
+    pointer-events: none;
+
+    z-index: 20;
 }
 
-/* =========================
-   KISS
-========================= */
-
 .kiss {
+
     position: absolute;
+
     bottom: -80px;
-    font-size: 30px;
-    animation: kissFly linear forwards;
+
+    animation:
+        kissFly linear forwards;
+
     user-select: none;
+
+    filter:
+        drop-shadow(0 0 8px rgba(255,100,180,.7));
 }
 
 @keyframes kissFly {
 
     0% {
+
         transform:
             translateY(0)
             rotate(0deg)
-            scale(0.5);
+            scale(.3);
 
         opacity: 0;
+
     }
 
     10% {
@@ -114,99 +284,426 @@ body {
     }
 
     100% {
+
         transform:
             translateY(-120vh)
             rotate(720deg)
-            scale(1.5);
+            scale(1.4);
 
         opacity: 0;
+
     }
 
 }
 
-/* =========================
-   MESSAGE AFTER KISSES
-========================= */
 
-#message {
-    position: fixed;
-    inset: 0;
+/* =====================================================
+   MESSAGE AFTER KISSES
+===================================================== */
+
+#kissMessage {
+
+    background:
+        radial-gradient(circle,
+        #730039,
+        #17000c 70%);
+
+}
+
+.love-message {
+
+    max-width: 800px;
+
+    padding: 45px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    border:
+        1px solid rgba(255,255,255,.2);
+
+    border-radius: 30px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.5);
+
+    animation:
+        messageAppear 2s ease;
+}
+
+.love-message h2 {
+
+    font-size: clamp(30px, 6vw, 55px);
+
+    margin-bottom: 25px;
+
+}
+
+.love-message p {
+
+    font-size: clamp(19px, 4vw, 27px);
+
+    line-height: 1.7;
+
+    color: #ffe2ef;
+
+}
+
+
+/* =====================================================
+   WAIT FOR VIDEO
+===================================================== */
+
+#videoWait {
+
+    background:
+        radial-gradient(circle,
+        #20000f,
+        #030003);
+
+}
+
+.wait-circle {
+
+    width: 100px;
+
+    height: 100px;
+
+    border-radius: 50%;
+
+    border:
+        3px solid rgba(255,255,255,.15);
+
+    border-top-color:
+        #ff5da8;
+
+    animation:
+        spin 1.2s linear infinite;
+
+    margin-bottom: 30px;
+}
+
+.video-wait-title {
+
+    font-size: clamp(35px, 7vw, 65px);
+
+}
+
+.video-wait-text {
+
+    margin-top: 15px;
+
+    font-size: 20px;
+
+    color: #ffc9df;
+
+}
+
+
+/* =====================================================
+   VIDEO
+===================================================== */
+
+#videoScreen {
+
+    background: #000;
+
+}
+
+#surpriseVideo {
+
+    width: min(900px, 95vw);
+
+    max-height: 75vh;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 50px rgba(255,50,150,.4);
+
+    object-fit: contain;
+
+}
+
+.video-title {
+
+    margin-bottom: 20px;
+
+    font-size: clamp(28px, 5vw, 45px);
+
+}
+
+
+/* =====================================================
+   MARRIAGE SCREEN
+===================================================== */
+
+#marriage {
+
+    background:
+        radial-gradient(circle at center,
+        #700035,
+        #1a000d 55%,
+        #030003);
+
+}
+
+.ring {
+
+    font-size: 90px;
+
+    animation:
+        ringFloat 3s ease-in-out infinite;
+
+}
+
+.marriage-title {
+
+    margin-top: 20px;
+
+    font-size: clamp(38px, 8vw, 75px);
+
+    text-shadow:
+        0 0 15px #ff80b8,
+        0 0 40px #ff1493;
+
+    animation:
+        marriageAppear 2s ease;
+}
+
+.marriage-subtitle {
+
+    margin-top: 15px;
+
+    font-size: 20px;
+
+    color: #ffd6e8;
+}
+
+
+/* =====================================================
+   MARRIAGE BUTTONS
+===================================================== */
+
+.choice-container {
 
     display: flex;
-    flex-direction: column;
+
+    flex-wrap: wrap;
+
     justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 40px;
+
+}
+
+.choice-button {
+
+    padding: 15px 28px;
+
+    border: none;
+
+    border-radius: 40px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+.yes-button {
+
+    background: #ff4f9a;
+
+    color: white;
+
+    box-shadow:
+        0 0 20px #ff4f9a;
+
+}
+
+.no-button {
+
+    background: white;
+
+    color: #8c0042;
+
+}
+
+.choice-button:hover {
+
+    transform:
+        translateY(-5px)
+        scale(1.05);
+
+}
+
+
+/* =====================================================
+   YES RESULT
+===================================================== */
+
+#yesMessage {
+
+    background:
+        radial-gradient(circle,
+        #8a0044,
+        #17000c 70%);
+
+}
+
+.yes-heart {
+
+    font-size: 100px;
+
+    animation:
+        heartbeat 1s infinite;
+
+}
+
+.yes-title {
+
+    margin-top: 20px;
+
+    font-size: clamp(40px, 8vw, 75px);
+
+}
+
+
+/* =====================================================
+   FUNNY POPUP
+===================================================== */
+
+#funnyPopup {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0,0,0,.75);
+
+    display: flex;
+
+    justify-content: center;
+
     align-items: center;
 
-    text-align: center;
-
     opacity: 0;
-    pointer-events: none;
 
-    z-index: 10000;
+    visibility: hidden;
 
-    transition: opacity 2s ease;
+    transition: .4s;
+
+    z-index: 99999;
+
 }
 
-#message.show {
+#funnyPopup.show {
+
     opacity: 1;
+
+    visibility: visible;
+
 }
 
-#message h1 {
-    font-size: clamp(40px, 8vw, 75px);
-    text-shadow:
-        0 0 15px #ff69b4,
-        0 0 40px #ff1493;
+.popup-box {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4f9a,
+            #8d0041
+        );
+
+    padding: 40px;
+
+    border-radius: 30px;
+
+    max-width: 500px;
+
+    width: 90%;
+
+    box-shadow:
+        0 20px 80px rgba(0,0,0,.7);
+
+    animation:
+        popupIn .5s ease;
+
 }
 
-#message p {
+.popup-emoji {
+
+    font-size: 80px;
+
+    animation:
+        laughAnimation .8s infinite;
+
+}
+
+.popup-text {
+
     margin-top: 20px;
-    font-size: 24px;
-}
 
-/* =========================
-   HEART
-========================= */
+    font-size: clamp(25px, 5vw, 40px);
 
-.heart {
-    position: absolute;
-    color: #ff4f9a;
-    font-size: 20px;
-    animation: heartFloat 6s linear infinite;
-    opacity: 0.7;
-}
-
-@keyframes heartFloat {
-
-    0% {
-        transform: translateY(100vh);
-        opacity: 0;
-    }
-
-    20% {
-        opacity: 1;
-    }
-
-    100% {
-        transform: translateY(-100vh);
-        opacity: 0;
-    }
+    font-weight: bold;
 
 }
 
-/* =========================
+.popup-close {
+
+    margin-top: 25px;
+
+    padding: 12px 28px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: white;
+
+    color: #900042;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+
+/* =====================================================
    ANIMATIONS
-========================= */
+===================================================== */
 
-@keyframes fadeDown {
+@keyframes heartbeat {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+}
+
+@keyframes fadeIn {
 
     from {
         opacity: 0;
-        transform: translateY(-50px);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
     }
 
 }
@@ -215,7 +712,7 @@ body {
 
     from {
         opacity: 0;
-        transform: translateY(50px);
+        transform: translateY(40px);
     }
 
     to {
@@ -225,35 +722,160 @@ body {
 
 }
 
-@keyframes pulse {
+@keyframes buttonPulse {
 
     0%,100% {
         transform: scale(1);
     }
 
     50% {
-        transform: scale(1.08);
+        transform: scale(1.06);
     }
 
 }
 
-/* =========================
+@keyframes cinemaLine {
+
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 180px;
+    }
+
+}
+
+@keyframes cinematicText {
+
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes messageAppear {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(50px)
+            scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+@keyframes spin {
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+@keyframes ringFloat {
+
+    0%,100% {
+        transform:
+            translateY(0)
+            rotate(-5deg);
+    }
+
+    50% {
+        transform:
+            translateY(-15px)
+            rotate(5deg);
+    }
+
+}
+
+@keyframes marriageAppear {
+
+    from {
+        opacity: 0;
+        transform:
+            scale(.5);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            scale(1);
+    }
+
+}
+
+@keyframes popupIn {
+
+    from {
+        transform:
+            scale(.5)
+            rotate(-5deg);
+
+        opacity: 0;
+    }
+
+    to {
+        transform:
+            scale(1)
+            rotate(0);
+
+        opacity: 1;
+    }
+
+}
+
+@keyframes laughAnimation {
+
+    0%,100% {
+        transform: rotate(-10deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(10deg) scale(1.2);
+    }
+
+}
+
+
+/* =====================================================
    MOBILE
-========================= */
+===================================================== */
 
 @media(max-width:600px) {
 
-    .title {
-        padding: 0 20px;
+    .opening-heart {
+        font-size: 70px;
     }
 
-    .subtitle {
-        padding: 0 20px;
+    .love-message {
+        padding: 28px 20px;
     }
 
-    #surpriseButton {
-        font-size: 16px;
-        padding: 16px 30px;
+    .choice-container {
+        flex-direction: column;
+        width: 80%;
+    }
+
+    .choice-button {
+        width: 100%;
+    }
+
+    #surpriseVideo {
+        max-height: 65vh;
     }
 
 }
@@ -266,122 +888,458 @@ body {
 <body>
 
 
-<!-- =========================
+<!-- =====================================================
      OPENING
-========================= -->
+===================================================== -->
 
-<div id="opening">
+<section id="opening" class="screen active">
 
-    <h1 class="title">
+    <div class="opening-heart">
+        ❤️
+    </div>
+
+    <h1 class="opening-title">
         Hey Rinu ❤️
     </h1>
 
-    <p class="subtitle">
+    <p class="opening-subtitle">
         I Have A Surprise For You…
     </p>
 
-    <button id="surpriseButton">
-        💋 OPEN YOUR SURPRISE 💋
+    <button
+        class="main-button"
+        onclick="startSurprise()">
+
+        ✨ OPEN YOUR SURPRISE ✨
+
     </button>
 
-</div>
+</section>
 
 
-<!-- =========================
-     FLOATING KISSES
-========================= -->
+
+<!-- =====================================================
+     CINEMATIC WAITING
+===================================================== -->
+
+<section id="cinematic" class="screen">
+
+    <div class="cinema-line"></div>
+
+    <h1 class="wait-title">
+        Wait Rinu... ❤️
+    </h1>
+
+    <p class="wait-subtitle">
+        Something special is coming...
+    </p>
+
+</section>
+
+
+
+<!-- =====================================================
+     KISS SCREEN
+===================================================== -->
+
+<section id="kissScreen" class="screen">
+
+    <h1 class="kiss-title">
+        💋 A Little Something For You 💋
+    </h1>
+
+    <p class="kiss-subtitle">
+        Sending you 1000 kisses...
+    </p>
+
+</section>
+
 
 <div id="kissContainer"></div>
 
 
-<!-- =========================
-     FINAL MESSAGE
-========================= -->
 
-<div id="message">
+<!-- =====================================================
+     KISS MESSAGE
+===================================================== -->
 
-    <h1>
-        1000 Kisses For You 💋
+<section id="kissMessage" class="screen">
+
+    <div class="love-message">
+
+        <h2>
+            Enough Baby? 😘
+        </h2>
+
+        <p>
+
+            I know it's not enough... ❤️
+
+            <br><br>
+
+            I'll give you more
+            in our next meet. 💋
+
+        </p>
+
+        <br>
+
+        <p>
+            — Shameer ❤️
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     VIDEO WAIT
+===================================================== -->
+
+<section id="videoWait" class="screen">
+
+    <div class="wait-circle"></div>
+
+    <h1 class="video-wait-title">
+        Wait Baby... ❤️
     </h1>
 
-    <p>
-        Because one kiss is never enough for you, Rinu ❤️
+    <p class="video-wait-text">
+        I have one more little surprise for you...
     </p>
 
-    <p style="margin-top:30px;">
-        — Shameer ❤️
+</section>
+
+
+
+<!-- =====================================================
+     VIDEO
+===================================================== -->
+
+<section id="videoScreen" class="screen">
+
+    <h2 class="video-title">
+        Just For You ❤️
+    </h2>
+
+    <video
+        id="surpriseVideo"
+        playsinline
+        controls>
+
+        <source
+            src="surprise.mp4"
+            type="video/mp4">
+
+        Your browser does not support video.
+
+    </video>
+
+</section>
+
+
+
+<!-- =====================================================
+     MARRIAGE QUESTION
+===================================================== -->
+
+<section id="marriage" class="screen">
+
+    <div class="ring">
+        💍
+    </div>
+
+    <h1 class="marriage-title">
+        Will You Marry Me?
+    </h1>
+
+    <p class="marriage-subtitle">
+        Rinu ❤️
     </p>
+
+
+    <div class="choice-container">
+
+        <button
+            class="choice-button yes-button"
+            onclick="sayYes()">
+
+            YES ❤️
+
+        </button>
+
+
+        <button
+            class="choice-button no-button"
+            onclick="notAllowed()">
+
+            NO 😏
+
+        </button>
+
+
+        <button
+            class="choice-button no-button"
+            onclick="notAllowed()">
+
+            NOT INTERESTED 😂
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     YES MESSAGE
+===================================================== -->
+
+<section id="yesMessage" class="screen">
+
+    <div class="yes-heart">
+        ❤️
+    </div>
+
+    <h1 class="yes-title">
+        I KNEW IT! 😍
+    </h1>
+
+    <p style="font-size:25px; margin-top:20px;">
+        Rinu ❤️ Shameer
+    </p>
+
+    <p style="margin-top:15px; color:#ffd6e8;">
+        Forever starts here. 💍❤️
+    </p>
+
+</section>
+
+
+
+<!-- =====================================================
+     FUNNY POPUP
+===================================================== -->
+
+<div id="funnyPopup">
+
+    <div class="popup-box">
+
+        <div class="popup-emoji">
+            😂
+        </div>
+
+        <div class="popup-text">
+            Ivide Nekkitt Karyalla 😂
+        </div>
+
+        <button
+            class="popup-close"
+            onclick="closePopup()">
+
+            Okay Baby ❤️
+
+        </button>
+
+    </div>
 
 </div>
 
 
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
 <script>
 
-/* =========================
-   VARIABLES
-========================= */
 
-const button = document.getElementById("surpriseButton");
-
-const kissContainer =
-    document.getElementById("kissContainer");
-
-const message =
-    document.getElementById("message");
+/* =====================================================
+   ELEMENTS
+===================================================== */
 
 const opening =
     document.getElementById("opening");
 
+const cinematic =
+    document.getElementById("cinematic");
 
-/* =========================
-   CREATE 1000 KISSES
-========================= */
+const kissScreen =
+    document.getElementById("kissScreen");
 
-button.addEventListener("click", function() {
+const kissMessage =
+    document.getElementById("kissMessage");
 
-    /* Disable button */
+const videoWait =
+    document.getElementById("videoWait");
 
-    button.disabled = true;
+const videoScreen =
+    document.getElementById("videoScreen");
 
-    button.innerHTML = "💋 SENDING KISSES... 💋";
+const marriage =
+    document.getElementById("marriage");
+
+const yesMessage =
+    document.getElementById("yesMessage");
+
+const kissContainer =
+    document.getElementById("kissContainer");
+
+const funnyPopup =
+    document.getElementById("funnyPopup");
+
+const video =
+    document.getElementById("surpriseVideo");
 
 
-    /* Hide opening */
+/* =====================================================
+   AUDIO
+===================================================== */
 
-    opening.style.transition = "opacity 1s";
+const music =
+    new Audio("song.mp3");
 
-    opening.style.opacity = "0";
+music.loop = true;
+
+music.volume = 0.7;
 
 
-    /* Create kisses */
+/* =====================================================
+   SHOW SCREEN
+===================================================== */
+
+function showScreen(screen) {
+
+    document
+        .querySelectorAll(".screen")
+        .forEach(function(item) {
+
+            item.classList.remove("active");
+
+        });
+
+    screen.classList.add("active");
+
+}
+
+
+/* =====================================================
+   START SURPRISE
+===================================================== */
+
+function startSurprise() {
+
+    /* Start music */
+
+    music.play().catch(function(error) {
+
+        console.log(
+            "Music could not start:",
+            error
+        );
+
+    });
+
+
+    /* Cinematic scene */
+
+    showScreen(cinematic);
+
+
+    /*
+       Wait for cinematic effect
+       before kisses start
+    */
+
+    setTimeout(function() {
+
+        startKisses();
+
+    }, 4500);
+
+}
+
+
+/* =====================================================
+   START KISSES
+===================================================== */
+
+function startKisses() {
+
+    showScreen(kissScreen);
+
+
+    /*
+       Create 1000 kisses.
+       Small delay gives a natural
+       cinematic wave effect.
+    */
 
     for(let i = 0; i < 1000; i++) {
 
-        setTimeout(() => {
+        setTimeout(function() {
 
             createKiss();
 
-        }, i * 8);
+        }, i * 7);
 
     }
 
 
-    /* Show final message */
+    /*
+       Move to kiss message
+       after kisses have filled
+       the screen.
+    */
 
-    setTimeout(() => {
+    setTimeout(function() {
 
-        message.classList.add("show");
-
-        button.innerHTML = "💋 1000 KISSES SENT ❤️";
+        showScreen(kissMessage);
 
     }, 8500);
 
-});
+
+    /*
+       Move to video waiting scene.
+    */
+
+    setTimeout(function() {
+
+        showScreen(videoWait);
+
+    }, 12500);
 
 
-/* =========================
-   CREATE ONE KISS
-========================= */
+    /*
+       Start video after waiting.
+    */
+
+    setTimeout(function() {
+
+        showScreen(videoScreen);
+
+        video.currentTime = 0;
+
+        video.play().catch(function(error) {
+
+            console.log(
+                "Video requires user interaction:",
+                error
+            );
+
+        });
+
+    }, 16500);
+
+}
+
+
+/* =====================================================
+   CREATE KISS
+===================================================== */
 
 function createKiss() {
 
@@ -392,6 +1350,7 @@ function createKiss() {
 
     kiss.innerHTML = "💋";
 
+
     /* Random horizontal position */
 
     kiss.style.left =
@@ -401,13 +1360,13 @@ function createKiss() {
     /* Random size */
 
     const size =
-        Math.random() * 30 + 20;
+        Math.random() * 35 + 20;
 
     kiss.style.fontSize =
         size + "px";
 
 
-    /* Random animation duration */
+    /* Random speed */
 
     const duration =
         Math.random() * 3 + 3;
@@ -416,64 +1375,142 @@ function createKiss() {
         duration + "s";
 
 
-    /* Random delay */
+    /*
+       Random rotation
+       using CSS variable
+    */
 
-    kiss.style.animationDelay =
-        Math.random() * 1 + "s";
+    kiss.style.transform =
+        "rotate(" +
+        (Math.random() * 40 - 20) +
+        "deg)";
 
 
     kissContainer.appendChild(kiss);
 
 
-    /* Remove after animation */
-
-    setTimeout(() => {
+    setTimeout(function() {
 
         kiss.remove();
 
-    }, (duration + 2) * 1000);
+    }, (duration + 1) * 1000);
 
 }
 
 
-/* =========================
-   BACKGROUND HEARTS
-========================= */
+/* =====================================================
+   VIDEO FINISHED
+===================================================== */
 
-function createHeart() {
+video.addEventListener(
+    "ended",
+    function() {
 
-    const heart =
-        document.createElement("div");
+        showScreen(marriage);
 
-    heart.className = "heart";
-
-    heart.innerHTML = "❤️";
-
-    heart.style.left =
-        Math.random() * 100 + "vw";
-
-    heart.style.animationDuration =
-        Math.random() * 4 + 4 + "s";
-
-    heart.style.fontSize =
-        Math.random() * 20 + 15 + "px";
-
-    document.body.appendChild(heart);
+    }
+);
 
 
-    setTimeout(() => {
+/* =====================================================
+   YES
+===================================================== */
 
-        heart.remove();
+function sayYes() {
 
-    }, 8000);
+    showScreen(yesMessage);
+
+    createCelebration();
 
 }
 
 
-setInterval(createHeart, 700);
+/* =====================================================
+   NO / NOT INTERESTED
+===================================================== */
+
+function notAllowed() {
+
+    funnyPopup.classList.add("show");
+
+}
+
+
+/* =====================================================
+   CLOSE FUNNY POPUP
+===================================================== */
+
+function closePopup() {
+
+    funnyPopup.classList.remove("show");
+
+}
+
+
+/* =====================================================
+   CELEBRATION
+===================================================== */
+
+function createCelebration() {
+
+    for(let i = 0; i < 100; i++) {
+
+        setTimeout(function() {
+
+            const heart =
+                document.createElement("div");
+
+            heart.innerHTML =
+                Math.random() > .5
+                ? "❤️"
+                : "💍";
+
+            heart.style.position =
+                "fixed";
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.bottom =
+                "-50px";
+
+            heart.style.fontSize =
+                Math.random() * 30 + 20 + "px";
+
+            heart.style.zIndex =
+                "99999";
+
+            heart.style.transition =
+                "transform 4s linear, opacity 4s";
+
+            document.body.appendChild(heart);
+
+
+            setTimeout(function() {
+
+                heart.style.transform =
+                    "translateY(-110vh) rotate(720deg)";
+
+                heart.style.opacity =
+                    "0";
+
+            }, 50);
+
+
+            setTimeout(function() {
+
+                heart.remove();
+
+            }, 4500);
+
+        }, i * 30);
+
+    }
+
+}
 
 </script>
 
-
 </body>
+
 </html>
